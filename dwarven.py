@@ -131,7 +131,6 @@ def syllabic(sonorant):
 
 V = 'aeiouāēīōū'
 LONG = dict(zip('aeiou', 'āēīōū'))
-SHORT = {long: short for short, long in LONG.items()}
 DEVOICE = {'d': 't', 'g': 'k', 'ǵ': 'ḱ'}
 
 # Applied strictly in order; reordering them changes the language.
@@ -171,14 +170,12 @@ SOUND_CHANGES = [
     # vowel appears if needed (compare Latin *agros > ager)
     (rf'(?<=[{V}])([rlnm])os$', r'\1'), (r'([rlnm])os$', r'a\1'),
     (r'(o|u)s$', 'u'), (r'is$', 'i'),
+    (r'ā$', 'a'),
     # Consonants accommodate their neighbors; nr > ndr as in Greek andros
     (r'm(?=[tdkgszʃ])', 'n'), (r'n(?=[pb])', 'm'),
     (rf'(?<=[{V}])nr', 'ndr'), (rf'(?<=[{V}])m(?=[rl])', 'mb'),
     (r's(?=[bdg])', 'z'), (r'ʃ(?=[bdg])', 'ʒ'),
     (r'([^aeiou])\1', r'\1'),
-    # Long and short vowels merge. Length existed in PIE and still matters to the
-    # changes above, but Dwarven itself has only a, e, i, o, u, ai, au.
-    (r'[āēīōū]', lambda m: SHORT[m[0]]),
     # Notation
     (r'w', 'ʋ'), (r'y', 'j'), (r'ʰ', 'ʱ'),
 ]
